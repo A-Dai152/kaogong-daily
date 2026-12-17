@@ -1,0 +1,60 @@
+# 公考晨读配置（官网源版，无需自己的服务器）
+# 来源都可换成别的页面/接口；type 支持：json_list / html_links / rss
+
+timezone: Asia/Shanghai
+http_timeout: 20          # 单个页面抓取超时（秒）
+max_per_source: 2         # 每个来源每天最多取几条（可被单源 max_items 覆盖）
+snippet_chars: 150        # 每条正文片段截断长度
+article_chars: 2000       # 每篇文章抓取正文的最大字数（用于提取成语）
+max_context_chars: 3000   # 送给 AI 的总字数上限
+
+idioms:
+  enabled: true
+  limit: 3                # 每天从昨日文章正文里挑几个成语
+  dict_file: data/idioms.tsv.gz
+
+sources:
+  # 中国政府网要闻（JSON 列表，最稳）
+  - name: 中国政府网·要闻
+    type: json_list
+    category: 时政
+    url: https://www.gov.cn/yaowen/liebiao/YAOWENLIEBIAO.json
+    title_field: TITLE
+    url_field: URL
+    date_field: DOCRELPUBTIME
+    max_items: 3
+
+  # 新华网时政（首页链接按 URL 里的日期过滤）
+  - name: 新华网·时政
+    type: html_links
+    category: 时政
+    url: https://www.news.cn/politics/
+    max_items: 2
+
+  # 半月谈网
+  - name: 半月谈
+    type: html_links
+    category: 时政
+    url: http://www.banyuetan.org/
+    max_items: 2
+
+  # 人民网观点（人民锐评 / 壹时评等，适合申论）
+  - name: 人民网·观点
+    type: html_links
+    category: 申论
+    url: http://opinion.people.com.cn/
+    max_items: 2
+
+  # 求是网（理论文章，适合申论）
+  - name: 求是网
+    type: html_links
+    category: 申论
+    url: http://www.qstheory.cn/
+    max_items: 2
+
+  # 公告类：以上官网没有稳定公告源；有 RSS 时可取消注释
+  # - name: 公告订阅
+  #   type: rss
+  #   category: 公告
+  #   url: https://example.com/feed.xml
+  #   max_items: 2
